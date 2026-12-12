@@ -68,6 +68,8 @@ except ValueError:
 else:
     raise AssertionError('Empty entropy must be undefined')
 assert 0 <= norm_entropy_categories <= 1
+assert abs(abstract_values.skew()) < 0.25
+assert abs((abstract_mean - abstract_values.min()) - (abstract_values.max() - abstract_mean)) < 10
 """,
     "encontro_7/enc_7.ipynb": """
 assert len(longcat_authors) == 182
