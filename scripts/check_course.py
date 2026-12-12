@@ -99,6 +99,13 @@ assert np.isclose(
 assert len(ax.artists) == 0
 assert ax.get_legend().get_title().get_text() == 'Continentes'
 assert len(population_labels) > 1
+areas = pd.Series(
+    scatter.collections[0].get_sizes(),
+    index=gapminder_df.loc[gapminder_2007.index, 'country'].to_numpy(),
+)
+populations = gapminder_2007['pop'].set_axis(areas.index)
+assert round(populations['Portugal'] / populations['Iceland']) == 35
+assert round(areas['Portugal'] / areas['Iceland'], 1) == 2.3
 """,
     "encontro_9/enc_9.ipynb": """
 assert len(gaussian_values) == n_observacoes
