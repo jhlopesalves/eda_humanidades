@@ -23,7 +23,7 @@ project:
 website:
   title: "Estatística Descritiva e Inferencial em Python para Humanidades"
   description: "Notas de aula e notebooks de programação, análise de dados e estatística em Python para as humanidades."
-  site-url: https://jhlopesalves.github.io/eda_humanidades/
+  site-url: https://jhlopesalves.com/eda_humanidades/
   repo-url: https://github.com/jhlopesalves/eda_humanidades
   repo-branch: main
   search:

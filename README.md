@@ -4,12 +4,12 @@ Curso de programação, análise de dados e estatística em Python voltado a est
 
 Os materiais combinam fundamentos de Python, análise exploratória, visualização e raciocínio estatístico com exemplos baseados em textos, metadados bibliográficos e dados socioeconômicos.
 
-[![Página inicial do curso: título, apresentação e dispersão de renda e expectativa de vida em 142 países (Gapminder, 2007).](assets/readme/pagina-inicial-claro.png)](https://jhlopesalves.github.io/eda_humanidades/)
+[![Página inicial do curso: título, apresentação e dispersão de renda e expectativa de vida em 142 países (Gapminder, 2007).](assets/readme/pagina-inicial-claro.png)](https://jhlopesalves.com/eda_humanidades/)
 
 <p align="center">
-  <a href="https://jhlopesalves.github.io/eda_humanidades/"><strong>Acessar o site do curso</strong></a>
+  <a href="https://jhlopesalves.com/eda_humanidades/"><strong>Acessar o site do curso</strong></a>
   &nbsp;-&nbsp;
-  <a href="https://jhlopesalves.github.io/eda_humanidades/encontro_1/enc_1.html">Começar pelo Encontro 1</a>
+  <a href="https://jhlopesalves.com/eda_humanidades/encontro_1/enc_1.html">Começar pelo Encontro 1</a>
 </p>
 
 ## Sobre o curso
@@ -46,9 +46,9 @@ Cada encontro pode ser lido diretamente no site e também aberto no Google Colab
 
 ## Como usar os materiais
 
-Para acompanhar o curso, use preferencialmente o **[site](https://jhlopesalves.github.io/eda_humanidades/)**, onde os encontros estão organizados em sequência e o código aparece junto às saídas salvas.
+Para acompanhar o curso, use preferencialmente o **[site](https://jhlopesalves.com/eda_humanidades/)**, onde os encontros estão organizados em sequência e o código aparece junto às saídas salvas.
 
-[![Encontro 12: código Python acima de sete painéis que projetam as matérias de cada seção da Folha de S.Paulo nos dois primeiros componentes principais.](assets/readme/encontro-12-claro.png)](https://jhlopesalves.github.io/eda_humanidades/encontro_12/enc_12.html#fig-folha-pca)
+[![Encontro 12: código Python acima de sete painéis que projetam as matérias de cada seção da Folha de S.Paulo nos dois primeiros componentes principais.](assets/readme/encontro-12-claro.png)](https://jhlopesalves.com/eda_humanidades/encontro_12/enc_12.html#fig-folha-pca)
 
 Para executar ou modificar os exemplos, use o link **Abrir no Google Colab** disponível no início de cada encontro.
 
@@ -56,7 +56,7 @@ Este repositório reúne os notebooks-fonte, atividades, gabaritos e conjuntos d
 
 ## Equipe e projeto
 
-**Instrutor e responsável pelos materiais:** [Jhonatan H. Lopes](https://jhlopesalves.github.io/pt/)<br>
+**Instrutor e responsável pelos materiais:** [Jhonatan H. Lopes](https://jhlopesalves.com/pt/)<br>
 **Coordenação do projeto:** Deise Prina Dutra
 
 Curso desenvolvido no âmbito de um projeto da **Faculdade de Letras da Universidade Federal de Minas Gerais (UFMG)**, com apoio da **FAPEMIG — APQ-01173-22**.
