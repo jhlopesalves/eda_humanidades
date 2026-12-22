@@ -1,5 +1,31 @@
+/* Fontes locais, compartilhadas com o site pessoal. */
+@font-face {
+  font-family: Newsreader;
+  src: url(../fonts/Newsreader.woff2) format('woff2');
+  font-weight: 400 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: Newsreader;
+  src: url(../fonts/Newsreader-Italic.woff2) format('woff2');
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: Linha;
+  src: url(../fonts/Linha-Regular.woff2) format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: Linha;
+  src: url(../fonts/Linha-Medium.woff2) format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}
 body {
-  --course-serif: Georgia, "Times New Roman", serif;
+  font-synthesis-weight: none;
   --course-width: 72rem;
 }
 
@@ -14,16 +40,26 @@ body {
 main a,
 .page-navigation a,
 .nav-footer a {
+  color: var(--bs-body-color);
+  text-decoration-color: var(--bs-primary);
+  text-decoration-thickness: 1px;
   text-underline-offset: 0.15em;
   overflow-wrap: anywhere;
 }
 
-:where(a, button, summary, [tabindex]):focus-visible {
-  outline: 2px solid var(--bs-link-color);
+main a:hover,
+.page-navigation a:hover,
+.nav-footer a:hover {
+  color: var(--bs-primary);
+  text-decoration-color: var(--bs-primary);
+}
+
+:where(a, button, input, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--bs-primary);
   outline-offset: 3px;
 }
 
-/* Keep focus indicators on header controls inside the fixed header. */
+/* Mantém os indicadores de foco dentro do cabeçalho fixo. */
 #quarto-header :is(button, .quarto-navigation-tool):focus-visible,
 #quarto-sidebar .sidebar-item-toggle:focus-visible {
   outline: 2px solid var(--bs-primary);
@@ -34,61 +70,98 @@ main a,
   border-bottom: 1px solid var(--bs-border-color);
 }
 
+#quarto-header::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: var(--bs-primary);
+  z-index: 1;
+  pointer-events: none;
+}
+
 .navbar-container {
   max-width: 86rem;
   margin-inline: auto;
 }
 
 .navbar-brand {
-  font-weight: 650;
-  letter-spacing: -0.025em;
+  font-weight: 500;
+  font-size: 1.25rem;
 }
 
 .navbar .nav-link {
-  font-size: 0.91rem;
+  font-size: 1rem;
 }
 
+#quarto-sidebar .sidebar-link.active,
+#quarto-sidebar .sidebar-link.active code,
+#TOC .nav-link.active,
+#TOC .nav-link.active:hover,
 .navbar .nav-link.active {
-  font-weight: 600;
-}
-
-#quarto-sidebar .sidebar-link.active {
-  color: var(--bs-link-color);
-  font-weight: 650;
+  color: var(--bs-primary);
+  font-weight: 500;
 }
 
 #quarto-sidebar .sidebar-item-section > .sidebar-item-container > .sidebar-link {
-  font-weight: 650;
+  font-weight: 500;
+}
+
+#quarto-sidebar .sidebar-navigation,
+#quarto-sidebar .sidebar-item,
+#quarto-sidebar .sidebar-item a {
+  font-size: 1rem;
+  line-height: 1.15;
+}
+
+#TOC,
+#TOC .nav-link {
+  font-size: 0.97rem;
+}
+
+#quarto-sidebar a:hover,
+#TOC a:hover,
+.navbar a:hover,
+.quarto-page-breadcrumbs a:hover {
+  color: var(--bs-primary);
+  text-decoration: underline;
 }
 
 #TOC #toc-title {
   color: var(--bs-secondary-color);
-  font-size: 0.79rem;
-  font-weight: 650;
+  font-size: 0.97rem;
+  font-weight: 500;
 }
 
 main#quarto-document-content {
   min-width: 0;
+  font-size: 1.25rem;
 }
 
-main :is(h1, h2) {
-  font-family: var(--course-serif);
-  letter-spacing: -0.025em;
+main :is(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--bs-body-font-family);
+  letter-spacing: -0.012em;
 }
 
 main h1 {
+  font-size: 2.2rem;
   font-weight: 500;
   line-height: 1.12;
   text-wrap: balance;
 }
 
 main h2 {
-  font-weight: 600;
+  font-size: 1.85rem;
+  font-weight: 500;
   border-bottom-color: var(--bs-border-color);
 }
 
+main h3 {
+  font-size: 1.45rem;
+}
+
 main :is(h3, h4) {
-  font-weight: 650;
+  font-weight: 500;
 }
 
 main table:not(.dataframe) :is(th, td) {
@@ -115,19 +188,30 @@ main details > summary,
 }
 
 .lesson-runtime-note {
-  font-size: 0.88rem;
+  font-size: 1rem;
 }
 
 main .blockquote {
   border-inline-start-color: var(--bs-border-color);
 }
 
-main .callout {
-  border-radius: 0.22rem;
+main .callout.callout {
+  border-radius: 0;
+  border-left-width: 3px;
+  background: var(--bs-secondary-bg);
 }
 
-main .callout-header {
-  font-weight: 650;
+main div.callout.callout-style-default > .callout-header {
+  background: transparent;
+  opacity: 1;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+main .callout.callout-style-default .callout-body,
+main .callout.callout-style-simple .callout-body,
+main figcaption {
+  font-size: 1rem;
 }
 
 .cell,
@@ -135,13 +219,29 @@ main .callout-header {
   min-width: 0;
 }
 
-/* Keep long tokens and wide output inside the reading column. */
+/* Mantém tokens longos e saídas largas na coluna de leitura. */
 pre > code.sourceCode {
   overflow-wrap: anywhere;
 }
 
 .cell-output :is(pre, table) {
   margin-bottom: 0.75rem;
+}
+
+main div.sourceCode,
+main .cell-output pre {
+  background: var(--bs-secondary-bg);
+  border: 1px solid var(--bs-border-color);
+  border-radius: 0;
+}
+
+main div.sourceCode pre.sourceCode {
+  border: 0;
+  background: transparent;
+}
+
+main .cell-output pre {
+  padding: 0.5rem;
 }
 
 main .cell-output pre,
@@ -160,14 +260,32 @@ main .cell-output pre code {
   overflow-x: auto;
 }
 
-/* Saved ANSI traceback colours are inline and may have low contrast. */
+/* As cores ANSI salvas podem ter contraste insuficiente. */
 .cell-output-error span {
   color: inherit !important;
 }
 
+.cell-output-stdout .ansi-green-fg {
+  color: var(--bs-body-color);
+}
+
+/* A marca de região do tema escuro tem fundo claro e texto ciano. */
+.quarto-dark code span.re {
+  background: var(--bs-secondary-bg);
+}
+
+main table {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+main table thead th {
+  background: var(--bs-secondary-bg);
+  font-weight: 500;
+}
+
 table.dataframe {
-  font-size: 0.88rem;
-  font-variant-numeric: tabular-nums;
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums lining-nums;
 }
 
 table.dataframe :is(th, td) {
@@ -177,12 +295,16 @@ table.dataframe :is(th, td) {
 
 table.dataframe thead th {
   background: var(--bs-secondary-bg);
-  font-weight: 650;
+  font-weight: 500;
 }
 
 .cell-output-display table caption {
   caption-side: top;
   padding-bottom: 0.5rem;
+}
+
+mjx-container[jax="CHTML"] {
+  font-size: 90% !important;
 }
 
 mjx-container[display="true"] {
@@ -191,7 +313,7 @@ mjx-container[display="true"] {
   overflow-y: hidden;
 }
 
-/* Raster plots have their own light coordinate plane, including transparent PNGs. */
+/* Os gráficos rasterizados mantêm seu fundo claro. */
 figure.quarto-float-fig img {
   background-color: #fff;
 }
@@ -202,14 +324,14 @@ figure.quarto-float-fig img {
   gap: 1.15rem;
   align-items: start;
   max-width: 40rem;
-  font-size: 0.94rem;
+  font-size: 1.125rem;
   line-height: 1.55;
 }
 
 .author-photo {
   width: 100%;
   height: auto;
-  border-radius: 0.2rem;
+  border-radius: 0;
 }
 
 .author-bio p {
@@ -238,14 +360,15 @@ figure.quarto-float-fig img {
 
 .course-hero h1.title {
   margin: 0 0 1.1rem;
-  font-size: clamp(1.85rem, 3.1vw, 2.75rem);
+  font-size: clamp(2.1rem, 3.5vw, 3.1rem);
+  line-height: 1.1;
 }
 
 .course-hero .course-lead {
   display: block;
   max-width: 51ch;
-  font-size: clamp(1rem, 1.5vw, 1.19rem);
-  color: var(--bs-secondary-color);
+  font-size: 1.35rem;
+  color: var(--bs-body-color);
 }
 
 .course-actions {
@@ -254,7 +377,7 @@ figure.quarto-float-fig img {
   align-items: center;
   gap: 0.55rem 1.2rem;
   margin: 1.45rem 0 1.1rem;
-  font-size: 0.9rem;
+  font-size: 1rem;
 }
 
 .course-actions p,
@@ -262,28 +385,29 @@ figure.quarto-float-fig img {
   margin: 0;
 }
 
-.course-primary {
+main .course-primary {
   display: inline-flex;
   align-items: center;
   min-height: 2.6rem;
   padding: 0.5rem 0.85rem;
   color: var(--bs-body-bg);
-  background: var(--bs-link-color);
-  border-radius: 0.2rem;
-  font-weight: 650;
+  background: var(--bs-primary);
+  border-radius: 0;
+  font-weight: 500;
   text-decoration: none;
 }
 
-.course-primary:hover,
-.course-primary:focus-visible {
+main .course-primary:hover,
+main .course-primary:focus-visible {
   color: var(--bs-body-bg);
   text-decoration: underline;
+  text-decoration-color: currentColor;
 }
 
 .course-byline,
 .course-hero-figure figcaption {
   color: var(--bs-secondary-color);
-  font-size: 0.82rem;
+  font-size: 1rem;
 }
 
 .course-hero-figure {
@@ -351,14 +475,14 @@ figure.quarto-float-fig img {
 }
 
 .course-map-number {
-  color: var(--bs-link-color);
-  font-size: 0.83rem;
-  font-variant-numeric: tabular-nums;
+  color: var(--bs-primary);
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums lining-nums;
   padding-top: 0.12em;
 }
 
 .course-map-title {
-  font-weight: 650;
+  font-weight: 500;
   text-decoration: none;
 }
 
@@ -370,7 +494,7 @@ figure.quarto-float-fig img {
 .course-map-entry p {
   margin: 0.13rem 0 0;
   color: var(--bs-secondary-color);
-  font-size: 0.89rem;
+  font-size: 1rem;
   line-height: 1.5;
 }
 
@@ -378,7 +502,7 @@ figure.quarto-float-fig img {
   grid-column: 2;
   padding-inline-start: 0.75rem;
   border-inline-start: 2px solid var(--bs-border-color);
-  font-size: 0.89rem;
+  font-size: 1rem;
 }
 
 .course-map-label {
@@ -397,7 +521,7 @@ footer.footer .nav-footer {
   color: var(--bs-body-color);
 }
 
-/* Quarto emits a centre placeholder even with only left and right content. */
+/* O Quarto gera uma região central mesmo quando ela está vazia. */
 footer.footer .nav-footer > .nav-footer-center {
   display: none;
 }
@@ -407,13 +531,20 @@ footer.footer .nav-footer > div {
   min-height: 0;
   margin: 0;
   order: 0;
-  font-size: 0.82rem;
+  font-size: 1rem;
   line-height: 1.5;
   text-align: start;
 }
 
-.nav-footer a {
-  color: var(--bs-link-color);
+footer.footer .nav-footer a {
+  color: var(--bs-body-color);
+  text-decoration: underline;
+  text-decoration-color: var(--bs-primary);
+  text-decoration-thickness: 1px;
+}
+
+footer.footer .nav-footer a:hover {
+  color: var(--bs-primary);
 }
 
 .course-footer-institutions p {
@@ -442,7 +573,7 @@ footer.footer .nav-footer > div {
 }
 
 .quarto-dark .course-logo-fale {
-  /* White application specified by the UFMG visual identity manual. */
+  /* Aplicação em branco prevista no manual de identidade visual da UFMG. */
   filter: brightness(0) invert(1);
 }
 
@@ -455,7 +586,7 @@ footer.footer .nav-footer > div {
 }
 
 .course-footer-label {
-  font-weight: 650;
+  font-weight: 500;
   margin-bottom: 0.35rem;
 }
 
@@ -494,7 +625,7 @@ footer.footer .nav-footer > div {
   inset: auto max(1rem, env(safe-area-inset-right)) max(1rem, env(safe-area-inset-bottom)) auto;
   transform: none;
   border: 1px solid var(--bs-border-color);
-  border-radius: 0.2rem;
+  border-radius: 0;
   box-shadow: none;
 }
 
@@ -520,7 +651,7 @@ footer.footer .nav-footer > div {
 
   .navbar .navbar-brand {
     margin-inline: 0;
-    font-size: clamp(0.83rem, 3.8vw, 1.08rem);
+    font-size: clamp(0.95rem, 3.8vw, 1.25rem);
   }
 
   .navbar #quarto-search {
@@ -555,5 +686,117 @@ footer.footer .nav-footer > div {
   .course-modules,
   footer.footer .nav-footer {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* O Quarto declara a fonte monoespaçada também na folha de realce. */
+:root {
+  --quarto-font-monospace: var(--bs-font-monospace);
+}
+
+code, pre, kbd, samp {
+  font-family: var(--bs-font-monospace);
+}
+
+code {
+  font-size: 0.84em;
+}
+
+code, kbd {
+  border-radius: 0;
+}
+
+pre code {
+  font-size: inherit;
+}
+
+:is(b, strong, th, mark, .search-match, .search-result-title) {
+  font-weight: 500;
+}
+
+pre :is(b, strong),
+code :is(.cf, .kw, .ex) {
+  font-weight: 500;
+}
+
+#quarto-back-to-top,
+.course-skip {
+  color: var(--bs-body-color);
+  background: var(--bs-body-bg);
+}
+
+@media (max-width: 767.98px) {
+  main#quarto-document-content {
+    font-size: 1.125rem;
+  }
+}
+
+.aa-DetachedFormContainer .aa-Form:focus-within,
+.aa-Autocomplete .aa-Form:focus-within {
+  outline: 2px solid var(--bs-primary);
+  outline-offset: 2px;
+}
+
+.aa-DetachedOverlay li.aa-Item[aria-selected=true] .search-item :is(mark.search-match, .search-match.mark),
+#quarto-search-results li.aa-Item[aria-selected=true] .search-item :is(mark.search-match, .search-match.mark) {
+  color: var(--bs-body-bg);
+  background: var(--bs-primary);
+  text-decoration: underline;
+}
+
+.aa-DetachedOverlay li.aa-Item[aria-selected=false] .search-item :is(mark.search-match, .search-match.mark),
+#quarto-search-results li.aa-Item[aria-selected=false] .search-item :is(mark.search-match, .search-match.mark) {
+  color: var(--bs-body-color);
+  background: var(--bs-secondary-bg);
+  text-decoration: underline;
+  text-decoration-color: var(--bs-primary);
+}
+
+.aa-DetachedOverlay :is(.aa-Panel, .aa-DetachedContainer),
+.aa-DetachedContainer {
+  border-radius: 0;
+}
+
+.quarto-secondary-nav nav.quarto-page-breadcrumbs a:hover {
+  color: var(--bs-primary);
+}
+
+.page-navigation a {
+  color: var(--bs-body-color);
+}
+
+.page-navigation a:hover {
+  color: var(--bs-primary);
+}
+
+/* No papel, o navegador pode omitir os fundos do tema escuro. */
+@media print {
+  body.quarto-dark {
+    color-scheme: light;
+    --bs-body-bg: Canvas;
+    --bs-body-color: CanvasText;
+    --bs-secondary-bg: Canvas;
+    --bs-secondary-color: CanvasText;
+    --bs-primary: CanvasText;
+    --bs-border-color: GrayText;
+  }
+
+  .quarto-dark :is(#quarto-header, main, footer.footer),
+  .quarto-dark :is(#quarto-header, main, footer.footer) * {
+    color: var(--bs-body-color) !important;
+    background-color: transparent !important;
+    text-decoration-color: currentColor;
+  }
+
+  .quarto-dark .light-content {
+    display: revert !important;
+  }
+
+  .quarto-dark .dark-content {
+    display: none !important;
+  }
+
+  .quarto-dark .course-logo-fale {
+    filter: none;
   }
 }

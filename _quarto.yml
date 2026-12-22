@@ -1,5 +1,7 @@
 project:
   type: website
+  resources:
+    - assets/fonts/
   render:
     - index.qmd
     - about.qmd
@@ -156,7 +158,7 @@ format:
         <a class="course-skip visually-hidden-focusable position-fixed" href="#quarto-document-content">Pular para o conteúdo</a>
         <script src="/assets/js/reading.js" defer></script>
     fontsize: 1.0625rem
-    linestretch: 1.65
+    linestretch: 1.5
     grid:
       sidebar-width: 250px
       body-width: 748px
