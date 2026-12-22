@@ -21,7 +21,6 @@ ROOT = Path(__file__).resolve().parents[1]
 EXPECTED_ERROR = ("KeyError", "'preposição'")
 
 SAVED_ONLY = {
-    "encontro_11/enc_11.ipynb": "reads the Upworthy CSV from GitHub",
     "encontro_12/enc_12.ipynb": "reads remote Parquet and installs Colab dependencies",
 }
 
@@ -34,6 +33,8 @@ assert diferenca_entre_anos == ano_morte - ano_nascimento
     "encontro_2/enc_2.ipynb": """
 assert 'preposição' not in frequencias
 assert media == sum(valores) / len(valores)
+assert linguas == ['português', 'inglês', 'francês']
+assert textos_por_categoria == {'artigo': 2, 'ensaio': 2, 'resenha': 1}
 """,
     "encontro_3/enc_3.ipynb": """
 import statistics
@@ -50,12 +51,16 @@ assert calcular_ttr(['a', 'b', 'c']) == 1
 assert (obras_df['n_types'] <= obras_df['n_tokens']).all()
 assert (obras_df['n_tokens'] > 0).all()
 assert np.allclose(obras_df['ttr'], obras_df['n_types'] / obras_df['n_tokens'])
+assert gapminder_df.shape == (1704, 6)
+assert (gapminder_df.groupby('country')['year'].nunique() == 12).all()
 """,
     "encontro_5/enc_5.ipynb": """
 assert len(arxiv_df) == 3387
 assert np.isclose(sample_variance, np.var(values, ddof=1))
 assert np.isclose(sample_standard_deviation, np.std(values, ddof=1))
 assert np.isclose(var_categories, arxiv_df['n_categories'].var(ddof=1))
+assert arxiv_df['n_categories'].quantile([0.25, 0.5, 0.75]).tolist() == [1, 2, 3]
+assert pd.Series([1, 2, 3, 4]).quantile(0.25) == 1.75
 """,
     "encontro_6/enc_6.ipynb": """
 assert normalised_shannon_entropy(pd.Series(['a', 'a'])) == 0
@@ -78,6 +83,7 @@ assert (author_counts > 0).all()
 """,
     "encontro_8/enc_8.ipynb": """
 assert np.isclose(pearson_between_ranks.statistic, authors_abstract_spearman.statistic)
+assert np.isclose(pearson_r, title_abstract_pearson.statistic)
 assert len(without_max_authors) == len(arxiv_df) - 1
 assert np.allclose(np.diag(arxiv_spearman_matrix), 1)
 assert len(gapminder_df) == 1704
@@ -112,6 +118,8 @@ assert len(gaussian_values) == n_observacoes
 assert abs(sample_mean) < 0.05
 assert abs(sample_std - 1) < 0.05
 assert np.isclose(stats.norm.cdf(0), 0.5)
+assert abs(model_probability - observed_proportion) < 0.02
+assert np.allclose([lower_quantile, upper_quantile], [-1.96, 1.96], atol=0.001)
 """,
     "encontro_10/enc_10.ipynb": """
 assert n_observations == 397 and k_vpo == 247
@@ -123,6 +131,9 @@ assert (
     < p_hat < bootstrap_result.confidence_interval.high <= 1
 )
 assert abs(bootstrap_result.standard_error - model_standard_error) < 0.002
+assert abs(within_interval - 0.95) < 0.01
+assert abs(variances_n.mean() - 0.8) < 0.01
+assert abs(variances_n_minus_1.mean() - 1) < 0.01
 """,
     "encontro_10/enc_10-parte2.ipynb": """
 assert len(lexdec_df) == 1659 and len(correct_df) == 1594
@@ -146,6 +157,17 @@ for result in [mean_bootstrap_result, median_bootstrap_result,
     )
     assert result.confidence_interval.low < result.confidence_interval.high
 assert spearman_bootstrap_result.confidence_interval.high < 0
+""",
+    "encontro_11/enc_11.ipynb": """
+assert len(upworthy_df) == 22666
+assert np.isclose(observed_difference, 32/2091 - 18/2014)
+# With both margins fixed, the clicks in one group are hypergeometric, which
+# gives the exact version of the two-sided permutation p-value.
+clicks = stats.hypergeom(4105, 50, 2091)
+exact_p_value = 2 * min(clicks.sf(31), clicks.cdf(32))
+for p_value in [loop_p_value, permutation_p_value]:
+    assert abs(p_value - exact_p_value) < 4 * monte_carlo_error
+assert effect_ci_low < 0 < observed_difference < effect_ci_high
 """,
     "encontro_5/datasaurus.ipynb": """
 assert len(datasaurus_df) == 1846
