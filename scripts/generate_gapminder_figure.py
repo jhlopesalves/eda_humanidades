@@ -2,11 +2,15 @@
 
 from io import StringIO
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import matplotlib as mpl
 import pandas as pd
+from fontTools.ttLib import TTFont
+from fontTools.varLib.instancer import instantiateVariableFont
 from matplotlib.colors import to_rgba
 from matplotlib.figure import Figure
+from matplotlib.font_manager import FontProperties
 from matplotlib.lines import Line2D
 from matplotlib.ticker import NullLocator
 from scipy.stats import spearmanr
@@ -15,6 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DATASET = ROOT / "encontro_4/data/gapminderDataFiveYear.csv"
 OUTPUT = ROOT / "assets/figures"
 YEAR = 2007
+NEWSREADER = ROOT / "assets/fonts/Newsreader.woff2"
 
 CONTINENTS = {
     "Africa": "África",
@@ -27,23 +32,35 @@ CONTINENTS = {
 # a percepção de matizes é reduzida.
 THEMES = {
     "claro": {
-        "text": "#202124",
-        "muted": "#525a66",
-        "grid": "#dce1e8",
-        "axis": "#87919f",
+        "text": "#111318",
+        "muted": "#5b626d",
+        "grid": "#e2e4e8",
+        "axis": "#5b626d",
         "continents": ("#ad521d", "#37a471", "#2457c5", "#5f2d76", "#71788e"),
     },
     "escuro": {
-        "text": "#e7e9ed",
-        "muted": "#b2bac7",
-        "grid": "#363d49",
-        "axis": "#747e8d",
+        "text": "#ebe9e4",
+        "muted": "#9aa1ab",
+        "grid": "#262a31",
+        "axis": "#9aa1ab",
         "continents": ("#ffab72", "#55fcd5", "#91b3ff", "#b434ef", "#777b7e"),
     },
 }
 
 
-def plot_gapminder(data: pd.DataFrame, theme: str) -> Figure:
+def newsreader_instance(directory: Path, weight: int, optical_size: int) -> Path:
+    """Materializa uma fonte TrueType estática a partir do WOFF2 do site."""
+    path = directory / f"Newsreader-{weight}-{optical_size}.ttf"
+    with TTFont(NEWSREADER) as variable:
+        font = instantiateVariableFont(
+            variable, {"wght": weight, "opsz": optical_size}, inplace=True
+        )
+        font.flavor = None
+        font.save(path)
+    return path
+
+
+def plot_gapminder(data: pd.DataFrame, theme: str, title_font: Path) -> Figure:
     """Desenha a dispersão para o recorte de 2007, com um ponto por país."""
     style = THEMES[theme]
     palette = dict(zip(CONTINENTS, style["continents"], strict=True))
@@ -98,11 +115,14 @@ def plot_gapminder(data: pd.DataFrame, theme: str) -> Figure:
     def label(x, y, text, size=14, *, color=style["text"], **kwargs):
         return fig.text(x / width, 1 - y / height, text, fontsize=size, color=color, **kwargs)
 
-    label(3, 28, "Renda e longevidade", 27, family="STIXGeneral")
-    label(4, 49, f"{len(data)} países · {YEAR}", color=style["muted"])
+    label(
+        3, 28, "Renda e longevidade", 27,
+        fontproperties=FontProperties(fname=title_font),
+    )
+    label(4, 49, f"{len(data)} países, {YEAR}", color=style["muted"])
     label(427, 49, f"Spearman  ρ = {rho:.3f}".replace(".", ","), 13, ha="right")
     label(4, top - 10, "Expectativa de vida (anos)")
-    label(right, bottom + 40, "PIB per capita · escala logarítmica", ha="right")
+    label(right, bottom + 40, "PIB per capita (escala logarítmica)", ha="right")
 
     # Usa as mesmas cores de face e de contorno das marcas na área de dados.
     handles = [
@@ -143,9 +163,9 @@ def main() -> None:
     data = pd.read_csv(DATASET)
     data = data.loc[data["year"] == YEAR]
     OUTPUT.mkdir(parents=True, exist_ok=True)
-    # As fontes acompanham o Matplotlib. Traçados e IDs estáveis dispensam
-    # fontes externas e permitem comparar duas gerações do mesmo ativo.
-    with mpl.rc_context(
+    # A Newsreader é instanciada localmente. Os traçados e IDs estáveis
+    # dispensam fontes externas e permitem comparar duas gerações do ativo.
+    with TemporaryDirectory() as directory, mpl.rc_context(
         dict(mpl.rcParamsDefault)
         | {
             "font.family": "DejaVu Sans",
@@ -153,8 +173,9 @@ def main() -> None:
             "svg.hashsalt": "gapminder-2007",
         }
     ):
+        title_font = newsreader_instance(Path(directory), 500, 27)
         for theme in THEMES:
-            figure = plot_gapminder(data, theme)
+            figure = plot_gapminder(data, theme, title_font)
             svg = StringIO()
             figure.savefig(
                 svg,

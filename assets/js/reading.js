@@ -46,8 +46,9 @@ const outputSelector = [
 
 function updateScrollFocus(element) {
   const style = getComputedStyle(element);
+  // A borda e a largura fracionária podem produzir uma rolagem de apenas 1 px.
   const canScroll = (overflow, length, visible) =>
-    (overflow === "auto" || overflow === "scroll") && length > visible + 1;
+    (overflow === "auto" || overflow === "scroll") && length > visible;
   const overflowing =
     canScroll(style.overflowX, element.scrollWidth, element.clientWidth) ||
     canScroll(style.overflowY, element.scrollHeight, element.clientHeight);

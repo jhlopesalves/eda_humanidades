@@ -1,5 +1,7 @@
 project:
   type: website
+  resources:
+    - assets/fonts/
   render:
     - index.qmd
     - about.qmd
@@ -77,6 +79,7 @@ website:
       <div class="course-footer-reuse">
         <p class="course-footer-label">Uso e reutilização</p>
         <ul class="course-footer-links" role="list">
+          <li><a href="https://jhlopesalves.com/pt/">Jhonatan H. Lopes</a></li>
           <li><a href="https://github.com/jhlopesalves/eda_humanidades">
             <i class="bi bi-github" aria-hidden="true"></i>Repositório do curso
           </a></li>
@@ -156,7 +159,7 @@ format:
         <a class="course-skip visually-hidden-focusable position-fixed" href="#quarto-document-content">Pular para o conteúdo</a>
         <script src="/assets/js/reading.js" defer></script>
     fontsize: 1.0625rem
-    linestretch: 1.65
+    linestretch: 1.5
     grid:
       sidebar-width: 250px
       body-width: 748px
