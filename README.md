@@ -8,7 +8,7 @@ Os materiais combinam fundamentos de Python, análise exploratória, visualizaç
 
 <p align="center">
   <a href="https://jhlopesalves.github.io/eda_humanidades/"><strong>Acessar o site do curso</strong></a>
-  &nbsp;·&nbsp;
+  &nbsp;-&nbsp;
   <a href="https://jhlopesalves.github.io/eda_humanidades/encontro_1/enc_1.html">Começar pelo Encontro 1</a>
 </p>
 
