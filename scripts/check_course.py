@@ -84,6 +84,8 @@ assert (author_counts > 0).all()
     "encontro_8/enc_8.ipynb": """
 assert np.isclose(pearson_between_ranks.statistic, authors_abstract_spearman.statistic)
 assert np.isclose(pearson_r, title_abstract_pearson.statistic)
+assert round(log_pearson.statistic, 3) == 0.118
+assert np.isclose(log_spearman.statistic, authors_abstract_spearman.statistic)
 assert len(without_max_authors) == len(arxiv_df) - 1
 assert np.allclose(np.diag(arxiv_spearman_matrix), 1)
 assert len(gapminder_df) == 1704
@@ -168,12 +170,17 @@ exact_p_value = 2 * min(clicks.sf(31), clicks.cdf(32))
 for p_value in [loop_p_value, permutation_p_value]:
     assert abs(p_value - exact_p_value) < 4 * monte_carlo_error
 assert effect_ci_low < 0 < observed_difference < effect_ci_high
+# One bar per possible difference: no empty bins inside the null distribution.
+assert len(difference_edges) - 1 == round(np.ptp(null_df['diferenca_pp']) / step_pp) + 1
 """,
     "encontro_5/datasaurus.ipynb": """
 assert len(datasaurus_df) == 1846
 assert datasaurus_df['dataset'].nunique() == 13
 assert (datasaurus_df.groupby('dataset').size() == 142).all()
 assert np.isclose(cohens_d(np.array([1, 2, 3]), np.array([2, 3, 4])), -1)
+for name in ['dino', 'star']:
+    points = datasaurus_df.query('dataset == @name')
+    assert round(points['x'].corr(points['y']), 2) == -0.06
 """,
 }
 

@@ -42,6 +42,7 @@ Cada encontro pode ser lido diretamente no site e também aberto no Google Colab
     - [Parte 2: bootstrap, erro padrão e intervalos de confiança](encontro_10/enc_10-parte2.ipynb)
 11. [Testes de hipóteses e comparação de proporções](encontro_11/enc_11.ipynb)
 12. [Análise linguística de um corpus jornalístico](encontro_12/enc_12.ipynb)
+    - [Atividade final: análise de corpora literários](encontro_12/final_project/enc_12_final_project.ipynb)
 
 ## Como usar os materiais
 

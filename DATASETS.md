@@ -83,6 +83,10 @@ O Encontro 12 lê diretamente do Hugging Face a conversão em Parquet do conjunt
 
 A versão lida não é fixada por um identificador de revisão, e os termos de uso dos textos não estão registrados no repositório.
 
+## Brown Corpus — atividade final do Encontro 12
+
+A atividade final carrega três categorias do Brown Corpus pelo [NLTK](https://www.nltk.org/): `adventure` (29 textos), `mystery` (24) e `romance` (29). Não há cópia no repositório. O corpus reúne textos em inglês americano e foi compilado por W. Nelson Francis e Henry Kučera, da Brown University. O arquivo de apresentação distribuído com ele declara que a redistribuição é permitida.
+
 ## Textos e registros incorporados às aulas
 
 O trecho sobre Robert K. Merton e a passagem sobre hipótese científica são atribuídos às respectivas páginas da Wikipédia no primeiro uso. O repositório não registra a revisão nem a data de consulta dessas páginas.
