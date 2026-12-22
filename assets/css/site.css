@@ -198,20 +198,22 @@ figure.quarto-float-fig img {
 
 .author-profile {
   display: grid;
-  grid-template-columns: minmax(6rem, 8rem) minmax(0, 1fr);
-  gap: 1.5rem;
+  grid-template-columns: 4.75rem minmax(0, 1fr);
+  gap: 1.15rem;
   align-items: start;
+  max-width: 40rem;
+  font-size: 0.94rem;
+  line-height: 1.55;
 }
 
 .author-photo {
   width: 100%;
-  aspect-ratio: 1;
-  object-fit: cover;
-  object-position: 58% 30%;
+  height: auto;
+  border-radius: 0.2rem;
 }
 
-.author-bio p:first-child {
-  margin-top: 0;
+.author-bio p {
+  margin: 0 0 0.45rem;
 }
 
 .course-landing main.content {
@@ -553,14 +555,5 @@ footer.footer .nav-footer > div {
   .course-modules,
   footer.footer .nav-footer {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .author-profile {
-    grid-template-columns: 1fr;
-    gap: 1rem;
-  }
-
-  .author-photo {
-    width: 7rem;
   }
 }
