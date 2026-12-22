@@ -1,5 +1,12 @@
 ---
 pagetitle: "Estatística Descritiva e Inferencial em Python para Humanidades"
+description-meta: &descricao "Curso de programação, análise de dados e estatística em Python para estudantes e pesquisadores das humanidades: 12 encontros, com notebooks, dados e atividades."
+image: assets/images/cartao-social.png
+image-alt: "Título do curso ao lado da dispersão de renda e expectativa de vida em 142 países."
+open-graph:
+  description: *descricao
+twitter-card:
+  description: *descricao
 sidebar: false
 page-layout: full
 body-classes: course-landing
@@ -28,7 +35,7 @@ page-navigation: false
 :::
 
 ::: {.course-byline}
-[Jhonatan Lopes](about.qmd#instrutor) · Faculdade de Letras, UFMG
+[Jhonatan H. Lopes](about.qmd#instrutor), Faculdade de Letras da UFMG
 :::
 
 :::

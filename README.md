@@ -8,7 +8,7 @@ Os materiais combinam fundamentos de Python, análise exploratória, visualizaç
 
 <p align="center">
   <a href="https://jhlopesalves.github.io/eda_humanidades/"><strong>Acessar o site do curso</strong></a>
-  &nbsp;·&nbsp;
+  &nbsp;-&nbsp;
   <a href="https://jhlopesalves.github.io/eda_humanidades/encontro_1/enc_1.html">Começar pelo Encontro 1</a>
 </p>
 
@@ -55,7 +55,7 @@ Este repositório reúne os notebooks-fonte, atividades, gabaritos e conjuntos d
 
 ## Equipe e projeto
 
-**Instrutor e responsável pelos materiais:** Jhonatan H. Lopes<br>
+**Instrutor e responsável pelos materiais:** [Jhonatan H. Lopes](https://jhlopesalves.github.io/pt/)<br>
 **Coordenação do projeto:** Deise Prina Dutra
 
 Curso desenvolvido no âmbito de um projeto da **Faculdade de Letras da Universidade Federal de Minas Gerais (UFMG)**, com apoio da **FAPEMIG — APQ-01173-22**.
