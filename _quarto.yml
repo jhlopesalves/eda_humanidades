@@ -32,6 +32,8 @@ website:
   page-navigation: true
   back-to-top-navigation: true
   open-graph: true
+  twitter-card: true
+  favicon: assets/images/favicon.svg
   page-footer:
     # Institutional marks and their dark equivalents:
     # https://www.letras.ufmg.br/site/pt-BR/institucional/marca
@@ -164,5 +166,6 @@ format:
     code-overflow: wrap
     respect-user-color-scheme: true
     smooth-scroll: false
+    canonical-url: true
 
 lang: pt-BR
