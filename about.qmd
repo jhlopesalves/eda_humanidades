@@ -26,7 +26,7 @@ O material autoral é distribuído sob a [licença MIT](https://github.com/jhlop
 
 Jhonatan H. Lopes é cientista de dados e linguista, formado em Letras pela UFMG. Faz pós-graduação em Estatística para Inteligência Artificial e Ciência de Dados na PUC Minas.
 
-Projetos, publicações e currículo: [jhlopesalves.github.io](https://jhlopesalves.github.io/pt/)
+Projetos, publicações e currículo: [jhlopesalves.com](https://jhlopesalves.com/pt/)
 
 :::
 
