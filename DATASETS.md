@@ -15,7 +15,7 @@ Este documento registra as fontes conhecidas, o papel dos arquivos no curso, as 
 | `memorias_postumas.txt` | *Memorias Posthumas de Braz Cubas*, Machado de Assis | Tarefa e gabarito do Encontro 3 |
 | `shakespeare.txt` | *The Complete Works of William Shakespeare* | Tarefa e gabarito do Encontro 3 |
 
-A fonte identificável no conteúdo é o [Project Gutenberg](https://www.gutenberg.org/). `crime_and_punishment.txt` conserva o cabeçalho e o identificador 2554; os outros arquivos começam depois do cabeçalho original, mas conservam o marcador final e os termos do projeto. O histórico não registra os demais identificadores, as datas de download nem o procedimento usado para remover os cabeçalhos.
+A fonte identificável no conteúdo é o [Project Gutenberg](https://www.gutenberg.org/). `crime_and_punishment.txt` conserva o cabeçalho e o identificador 2554; os outros arquivos começam depois do cabeçalho original, mas conservam o marcador final e os termos do projeto. O histórico não registra os demais identificadores, as datas de download nem o procedimento usado para remover os cabeçalhos. Os arquivos conservam a licença do projeto; a tarefa do Encontro 3 retira esse trecho antes de contar as palavras.
 
 ## Gapminder — `encontro_4/data/gapminderDataFiveYear.csv`
 
