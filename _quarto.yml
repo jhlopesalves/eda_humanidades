@@ -79,6 +79,7 @@ website:
       <div class="course-footer-reuse">
         <p class="course-footer-label">Uso e reutilização</p>
         <ul class="course-footer-links" role="list">
+          <li><a href="https://jhlopesalves.com/pt/">Jhonatan H. Lopes</a></li>
           <li><a href="https://github.com/jhlopesalves/eda_humanidades">
             <i class="bi bi-github" aria-hidden="true"></i>Repositório do curso
           </a></li>
